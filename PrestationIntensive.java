@@ -23,4 +23,7 @@ public class PrestationIntensive extends PrestationStandard{
     public double detachage(double[][] tabTarifs){
         return super.detachage(tabTarifs)*(1 + MAJORATIONS[typeTache - 1]);
     }
+    public String versFichier(){
+    return super.versFichier() + " : " + typeTache;
+    }
 }

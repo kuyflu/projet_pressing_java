@@ -2,7 +2,7 @@
  * Lavielle Thibaud
  * Brogné Aël
  * Groupe FB
- * 23/11/2026
+ * 25/11/2026
  * encapsulation, héritage, polymorphisme, constantes
  */
 package tppressing;
@@ -18,6 +18,12 @@ public class Client {
         this.tel = tel;
         this.email = email;
     }
+     public String getNom(){
+        return nom;
+    }
+    public String getTel(){
+        return tel;
+    }
     public String toString(){
         return "Nom : " + nom + ", Telephone : " + tel + ", Mail : " + email;
     }
@@ -28,5 +34,16 @@ public class Client {
             return t>0;
         }
         return this.tel.compareTo(autre.tel)>0;
+    }
+    public String versFichier(){
+        if(email==null){
+            return nom + " : " + tel;
+        }
+        else{
+            return nom + " : " + tel + " : " + email;
+        }
+    }
+    public String versFichier2(){
+        return nom + " : " + tel;
     }
 }

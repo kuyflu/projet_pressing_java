@@ -2,37 +2,59 @@
  * Lavielle Thibaud
  * Brogné Aël
  * Groupe FB
- * 16/11/2026
+ * 06/12/2026
  * encapsulation, héritage, polymorphisme, constantes
  */
 package tppressing;
 
+import java.io.IOException;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Scanner;
 
 public class TPPressing {
 
-    public static void main(String[] args) {
-        Client c1 = new Client("tt","06");
-        System.out.println(c1);
-        Client c2 = new Client("ot","07","gd@hfht.com");
-        System.out.println(c2);
-        Prestation p1 = new Prestation('A');
-        System.out.println(p1);
-        Prestation pe1 = new PrestationExpress('A', true);
-        System.out.println(pe1);
-        Prestation ps1 = new Prestation('B');
-        System.out.println(ps1);
-        Prestation pi1 = new PrestationIntensive('A', 1);
-        System.out.println(pi1);
-        Depot d1 = new Depot(1, c1, pe1, 17.0, LocalDateTime.now());
-        System.out.println(d1);
-        double[][] tabTarifs = {{1,5,3},
-                {4.3,4.25,3.5},
-                {3.4,5.2,3.5},
-                {5,5,8}
-                };
-        Etablissement e1 = new Etablissement("tt", tabTarifs);
-        e1.afficher();
+    public static void main(String[] args) throws IOException {
+        double[][] tarifs = {
+            {8.0, 12.0, 14.0},   // Lavage
+            {4.20, 4.0, 4.40},   // Séchage
+            {4.50, 3.0, 5.25},   // Détachage
+            {5.0, 5.0, 8.0}      // Repassage
+        };
+        Etablissement etab = new Etablissement("Pressing Central", tarifs);
+        etab.depuisFichierClients();
+        etab.depuisFichierDepots();
+
+        Scanner sc = new Scanner(System.in);
+        int choix=-1;
+        
+        while (choix != 0){
+            System.out.println("\n1. Déposer\n2. Retirer\n3. Lister date\n4. Lister client\n0. Quitter");
+            System.out.print("Choix : ");
+            choix = sc.nextInt();
+            sc.nextLine();
+
+            if (choix == 1) {
+                etab.deposer();
+            } else if (choix == 2) {
+                etab.retirer();
+            } else if (choix == 3) {
+                System.out.print("Date (yyyy-MM-dd) : ");
+                etab.lister(LocalDate.parse(sc.nextLine()));
+            } else if (choix == 4) {
+                System.out.print("Nom : ");
+                String nom = sc.nextLine();
+                System.out.print("Téléphone : ");
+                String tel = sc.nextLine();
+                System.out.print("Date début : ");
+                LocalDate d1 = LocalDate.parse(sc.nextLine());
+                System.out.print("Date fin : ");
+                LocalDate d2 = LocalDate.parse(sc.nextLine());
+                etab.lister(nom, tel, d1, d2);
+            }
+        }
+        etab.versFichierClients();
+        etab.versFichierDepots();
+        sc.close();
     }
-    
 }
